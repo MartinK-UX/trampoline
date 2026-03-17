@@ -361,11 +361,40 @@ footer{padding:24px 52px;border-top:1px solid var(--border);display:flex;justify
   .pr-n{padding-bottom:2px;}
   .cover-meta-strip{grid-template-columns:1fr 1fr;}
 }
+
+/* LANG TOGGLE */
+.lang-toggle{
+  display:flex;align-items:center;gap:0;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:100px;
+  overflow:hidden;
+}
+.lang-btn{
+  padding:7px 16px;font-size:11px;font-weight:700;
+  letter-spacing:.08em;cursor:pointer;
+  background:transparent;border:none;
+  color:rgba(255,255,255,0.45);
+  font-family:'Outfit',sans-serif;
+  transition:all .2s;
+}
+.lang-btn.active{
+  background:var(--or);color:white;
+  border-radius:100px;
+}
+.lang-btn:hover:not(.active){color:rgba(255,255,255,0.8);}
+
 </style>
 </head>
 <body>
 
 <!-- ===== COVER ===== -->
+
+<div class="lang-toggle" id="langToggle">
+  <button class="lang-btn active" onclick="setLang('es')" id="btn-es">ES</button>
+  <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+</div>
+
 <div class="cover">
 
   <div class="cover-nav reveal">
@@ -373,6 +402,10 @@ footer{padding:24px 52px;border-top:1px solid var(--border);display:flex;justify
     <div class="cover-nav-right">
       <div class="cover-nav-dot"></div>
       <span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,0.2);">Martín Katz</span>
+      <div class="lang-toggle" id="langToggle">
+        <button class="lang-btn active" onclick="setLang('es')" id="btn-es">ES</button>
+        <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+      </div>
     </div>
   </div>
 
@@ -413,7 +446,7 @@ footer{padding:24px 52px;border-top:1px solid var(--border);display:flex;justify
       <div class="sec-n">01</div>
       <div>
         <div class="sec-label">El proyecto</div>
-        <h2 class="sec-h">Alcance y flujos<br>de diseño.</h2>
+        <h2 class="sec-h"><span data-es="Alcance y flujos" data-en="Scope &amp; UX">Alcance y flujos</span><br><span data-es="de diseño." data-en="flows.">de diseño.</span></h2>
         <p class="sec-sub">Trampolines Down Under ya tiene un ecommerce funcionando en Shopify. La migración a un sistema custom en React implica rediseñar cada flujo desde cero — compra, checkout, backoffice y post-venta. El objetivo es que el resultado final esté a la misma altura o por encima de lo que Shopify ofrece hoy.</p>
       </div>
     </div>
@@ -469,7 +502,7 @@ footer{padding:24px 52px;border-top:1px solid var(--border);display:flex;justify
   </ul></div>
 </div>
       <div class="fc" onclick="tfc(this)">
-  <div class="fc-head"><div class="fc-num">02</div><div><div class="fc-title">Pedidos y envíos</div><div class="fc-sub">El seguimiento de cada venta desde que se confirma hasta que se entrega</div></div><span class="ph ph-mvp">MVP</span><span class="fc-arrow">▼</span></div>
+  <div class="fc-head"><div class="fc-num">02</div><div><div class="fc-title"><span data-es="Pedidos y envíos" data-en="Orders &amp; shipping">Pedidos y envíos</span></div><div class="fc-sub">El seguimiento de cada venta desde que se confirma hasta que se entrega</div></div><span class="ph ph-mvp">MVP</span><span class="fc-arrow">▼</span></div>
   <div class="fc-body"><ul class="fc-steps">
     <li>Lista de pedidos: vista general de todas las órdenes con su estado actual — nuevo, en preparación, despachado, entregado, cancelado. Incluye filtros para buscar por fecha, cliente o estado.</li>
     <li>Detalle de cada pedido: pantalla con toda la información de una orden específica — qué compró el cliente, datos de envío, método de pago, y un espacio para agregar notas internas del equipo.</li>
@@ -477,7 +510,7 @@ footer{padding:24px 52px;border-top:1px solid var(--border);display:flex;justify
   </ul></div>
 </div>
       <div class="fc" onclick="tfc(this)">
-  <div class="fc-head"><div class="fc-num">04</div><div><div class="fc-title">Métricas y descuentos</div><div class="fc-sub">Información del negocio y herramientas de promoción</div></div><span class="ph ph-mvp">MVP</span><span class="fc-arrow">▼</span></div>
+  <div class="fc-head"><div class="fc-num">04</div><div><div class="fc-title"><span data-es="Métricas y descuentos" data-en="Analytics &amp; discounts">Métricas y descuentos</span></div><div class="fc-sub">Información del negocio y herramientas de promoción</div></div><span class="ph ph-mvp">MVP</span><span class="fc-arrow">▼</span></div>
   <div class="fc-body"><ul class="fc-steps">
     <li>Panel de ventas: resumen visual del negocio con los números más importantes — cuánto se vendió, cuántos pedidos se recibieron, cuál es el valor promedio de cada compra. Se puede ver por día, semana o mes.</li>
     <li>Gestión de descuentos: herramienta para crear códigos de descuento, definir su porcentaje, fecha de vencimiento y cantidad de usos disponibles.</li>
@@ -648,6 +681,68 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 setTimeout(()=>{document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight*1.1)el.classList.add('in')})},60);
 function tfc(c){const o=c.classList.contains('open');document.querySelectorAll('.fc.open').forEach(x=>x.classList.remove('open'));if(!o)c.classList.add('open');}
 document.querySelectorAll('.tab-btn').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');const t=b.dataset.tab;document.getElementById('tab-b2c').style.display=t==='b2c'?'flex':'none';document.getElementById('tab-bo').style.display=t==='bo'?'flex':'none';document.getElementById('tab-desc-b2c').style.display=t==='b2c'?'block':'none';document.getElementById('tab-desc-bo').style.display=t==='bo'?'block':'none';});});
+</script>
+
+
+<script>
+const T = {"Propuesta UX — Trampolines Down Under × Martín Katz": "UX Proposal — Trampolines Down Under × Martín Katz", "Propuesta UX/UI &nbsp;·&nbsp; 2026": "UX/UI Proposal &nbsp;·&nbsp; 2026", "PRESUPUESTO": "UX PROPOSAL", "PARA": "FOR", "ECOMMERCE": "ECOMMERCE", "Ver presupuesto": "View Proposal", "Cliente": "Client", "Diseñador": "Designer", "Duración estimada": "Estimated timeline", "4 meses": "4 months", "Ubicación": "Location", "Mar del Plata, Argentina": "Mar del Plata, Argentina", "↓ Scroll": "↓ Scroll", "01 El proyecto": "01 The project", "02 Proceso": "02 Process", "03 Quién": "03 About me", "04 Inversión": "04 Investment", "El proyecto": "The project", "Alcance y flujos": "Scope &amp; UX", "de diseño.": "flows.", "Trampolines Down Under ya tiene un ecommerce funcionando en Shopify. La migración a un sistema custom en React implica rediseñar cada flujo desde cero — compra, checkout, backoffice y post-venta. El objetivo es que el resultado final esté a la misma altura o por encima de lo que Shopify ofrece hoy.": "Trampolines Down Under already has a working ecommerce on Shopify. Moving to a custom React build means redesigning every flow from scratch — browsing, checkout, back office, and post-purchase. The goal is for the new site to match or exceed what Shopify delivers today.", "B2C · Comprador": "B2C · Buyer", "Backoffice · Admin": "Back Office · Admin", "Frontend del comprador": "Buyer-facing frontend", "— Son todas las pantallas que ve y usa un cliente al navegar el sitio: desde que llega al home hasta que termina la compra. Es la cara pública del ecommerce.": "— Every screen a customer sees and uses while browsing the site: from landing on the homepage to completing their purchase. This is the public face of the store.", "Panel de administración interno": "Internal admin panel", "— Son las herramientas que usa el equipo de Trampolines Down Under para gestionar el negocio: productos, pedidos, clientes, métricas y configuración del sistema. No lo ve el comprador.": "— The tools Trampolines Down Under's team uses to run the business: products, orders, customers, analytics, and system settings. Customers never see this.", "Descubrimiento": "Discovery", "La primera experiencia del visitante — qué ve, qué entiende y por qué se queda": "The visitor's first impression — what they see, what they understand, and why they stay", "Pantalla de inicio (Home): lo primero que ve cualquier persona que entra al sitio. Debe comunicar en segundos qué es el producto, por qué es diferente y qué hacer a continuación.": "Homepage: the first thing anyone sees when they land on the site. It needs to communicate in seconds what the product is, why it's different, and what to do next.", "Sección de diferenciadores técnicos: explicación visual de qué hace únicos a los trampolines de Trampolines Down Under — el marco, el pad ventilado, la mat y el sistema de contención. Texto e imagen trabajados juntos.": "Technical differentiators section: a visual breakdown of what makes Trampolines Down Under unique — the frame, the vented pad, the mat, and the retaining wall system. Copy and visuals working together.", "Opiniones de clientes reales: sección de testimonios con foto y nombre verificado. Es uno de los principales factores que genera confianza antes de una compra de este valor.": "Real customer reviews: a testimonials section with verified photos and names. One of the biggest trust drivers for a purchase at this price point.", "Galería de instalaciones: fotos reales de patios de clientes con el trampolín instalado, organizadas por modelo. Ayuda al comprador a imaginarse el producto en su propio espacio.": "Installation gallery: real photos of customers' backyards with the trampoline installed, organized by model. Helps buyers picture the product in their own space.", "Páginas institucionales: About Us (quiénes son, historia, valores) e Instalaciones (cómo funciona el proceso de instalación). Se rediseñan como parte del proyecto, manteniendo el contenido existente.": "Brand pages: About Us (who they are, story, values) and Installations (how the install process works). Both are redesigned as part of this project while keeping the existing content.", "Flujo de compra": "Shopping flow", "El camino desde que el visitante quiere comprar hasta que elige qué lleva": "The path from when a visitor decides to buy to when they pick what they're getting", "Catálogo de productos: listado de todos los trampolines y bundles disponibles, con la posibilidad de filtrar por forma (redondo o rectangular), tamaño y tipo de paquete. El objetivo es que el comprador encuentre rápido lo que busca.": "Product catalog: a full listing of all trampolines and bundles, with filters by shape (round or rectangular), size, and package type. The goal is to help buyers find what they're looking for quickly.", "Comparador de modelos: pantalla que muestra los tres modelos principales (Classic, North, Junior Olympian) uno al lado del otro con sus diferencias claras — precio, medidas, características. Facilita la decisión en productos de precio similar.": "Model comparison: a side-by-side view of the three main models (Classic, North, Junior Olympian) with clear differences — price, dimensions, and features. Makes the decision easier when products are similarly priced.", "Página de cada producto: pantalla dedicada con toda la información del trampolín — fotos, especificaciones técnicas, video de instalación, preguntas frecuentes y la opción de pagar en cuotas con Affirm visible desde el inicio.": "Product detail page: a dedicated page for each trampoline with everything a buyer needs — photos, technical specs, installation video, FAQs, and the Affirm financing option shown upfront.", "Carrito de compra: resumen de lo que el comprador eligió, con el detalle de qué incluye cada bundle, el precio total y las opciones de financiamiento antes de ir al pago.": "Shopping cart: a clear summary of what the buyer selected, with a breakdown of what's included in each bundle, the total price, and financing options before heading to checkout.", "Post-compra": "Post-purchase", "Lo que vive el cliente una vez que confirmó su pedido": "What the customer experiences after placing their order", "Confirmación del pedido y seguimiento del envío: el comprador recibe un email automático con los detalles de su compra y un link para ver en qué estado está su envío en tiempo real.": "Order confirmation and shipping tracking: the buyer receives an automatic email with their order details and a link to track their shipment in real time.", "Registro de garantía online: después de recibir el producto, el cliente puede registrarlo ingresando el número de serie. Esto activa formalmente la garantía.": "Online warranty registration: after receiving the product, the customer can register it by entering the serial number. This formally activates the warranty.", "Cuenta personal \"Mi Trampolines Down Under\": espacio privado donde el cliente puede ver sus pedidos anteriores, el estado de su garantía y solicitar repuestos o accesorios.": "Personal account — \"My Trampolines Down Under\": a private space where customers can view past orders, check their warranty status, and request replacement parts or accessories.", "Solicitud de reemplazos: desde su cuenta, el cliente puede pedir una pieza de reemplazo si algo falla, sin necesidad de llamar o escribir un email.": "Replacement requests: from their account, customers can request a replacement part if something fails — no phone call or email needed.", "Gestión de productos": "Product management", "Todo lo relacionado con el catálogo que se muestra en el sitio": "Everything related to the product catalog displayed on the site", "Lista de productos: pantalla donde el equipo puede ver todos los productos disponibles, agregar nuevos, editarlos o desactivarlos sin necesidad de tocar código.": "Product list: a screen where the team can view all available products, add new ones, edit them, or deactivate them — no coding required.", "Control de stock: pantalla que muestra cuántas unidades hay disponibles de cada producto, con alertas automáticas cuando el inventario es bajo.": "Inventory control: a screen showing how many units are available for each product, with automatic alerts when stock runs low.", "Editor de contenido del sitio: permite modificar textos, imágenes, banners y preguntas frecuentes del sitio sin depender del desarrollador para cada cambio.": "Site content editor: lets the team update text, images, banners, and FAQs on the site without having to rely on a developer for every change.", "Pedidos y envíos": "Orders &amp; shipping", "El seguimiento de cada venta desde que se confirma hasta que se entrega": "Tracking every sale from confirmation to delivery", "Lista de pedidos: vista general de todas las órdenes con su estado actual — nuevo, en preparación, despachado, entregado, cancelado. Incluye filtros para buscar por fecha, cliente o estado.": "Order list: an overview of all orders with their current status — new, in progress, shipped, delivered, canceled. Includes filters to search by date, customer, or status.", "Detalle de cada pedido: pantalla con toda la información de una orden específica — qué compró el cliente, datos de envío, método de pago, y un espacio para agregar notas internas del equipo.": "Order detail: a screen with everything about a specific order — what the customer bought, shipping info, payment method, and a space for internal team notes.", "Notificaciones automáticas al comprador: el sistema envía emails automáticamente cuando el pedido se confirma, cuando se despacha y cuando se entrega.": "Automated buyer notifications: the system sends emails automatically when an order is confirmed, shipped, and delivered.", "Métricas y descuentos": "Analytics &amp; discounts", "Información del negocio y herramientas de promoción": "Business insights and promotional tools", "Panel de ventas: resumen visual del negocio con los números más importantes — cuánto se vendió, cuántos pedidos se recibieron, cuál es el valor promedio de cada compra. Se puede ver por día, semana o mes.": "Sales dashboard: a visual summary of the business with the numbers that matter most — total revenue, orders received, and average order value. Viewable by day, week, or month.", "Gestión de descuentos: herramienta para crear códigos de descuento, definir su porcentaje, fecha de vencimiento y cantidad de usos disponibles.": "Discount management: a tool to create discount codes, set the percentage off, expiration date, and how many times they can be used.", "Análisis del proceso de compra: muestra en qué pantalla abandonan los visitantes que no terminan comprando — si se van en el catálogo, en el detalle del producto o en el pago. Ayuda a detectar problemas.": "Purchase funnel analysis: shows where visitors drop off before buying — whether it's on the catalog, the product page, or at checkout. Helps identify friction points.", "Configuración del sistema": "System settings", "Los ajustes internos que hacen funcionar todo el ecommerce": "The internal settings that keep the entire store running", "Usuarios y permisos: define quién del equipo puede acceder al panel de administración y qué puede hacer — ver pedidos, editar productos, ver métricas, etc.": "Users and permissions: defines who on the team can access the admin panel and what they can do — view orders, edit products, check analytics, etc.", "Métodos de pago: configuración de las plataformas de cobro conectadas al sitio — tarjetas de crédito, débito y pago en cuotas.": "Payment methods: configuration for the payment platforms connected to the site — credit cards, debit cards, and installment payments.", "Zonas y costos de envío: define a qué estados se envía, cuánto cuesta el flete en cada caso y qué transportista se usa.": "Shipping zones and rates: defines which states are covered, how much shipping costs for each, and which carrier is used.", "Emails automáticos: configura los mensajes que el sistema envía solos — confirmación de compra, aviso de despacho, entrega, etc. — incluyendo el diseño y el texto de cada uno.": "Automated emails: configures the messages the system sends on its own — purchase confirmation, shipping notice, delivery update, etc. — including the layout and copy for each.", "Conexión con sistema de inventario externo: si Trampolines Down Under usa un sistema propio para gestionar el stock físico, se puede conectar para que ambos estén siempre sincronizados.": "External inventory connection: if Trampolines Down Under uses an internal system to manage physical stock, it can be connected so both stay in sync at all times.", "El proceso": "The process", "Cómo trabajo.": "How I work.", "El dev nunca adivina. Trampolines Down Under participa en cada decisión que importa.": "The developer never has to guess. Trampolines Down Under is involved in every decision that matters.", "Research": "Research", "Entendemos al comprador americano de trampolines premium antes de dibujar una sola pantalla.": "We understand the American premium trampoline buyer before drawing a single screen.", "Arquitectura": "Architecture", "Estructura del sistema — flujos, jerarquías, patrones. La base que hace todo escalable.": "System structure — flows, hierarchies, patterns. The foundation that makes everything scalable.", "Design System": "Design System", "Componentes y tokens que crecen con el producto. Sub-proyecto permanente, no una entrega única.": "Components and tokens that grow with the product. An ongoing sub-project, not a one-time delivery.", "Prototipado": "Prototyping", "Pantallas con interacción real. Se valida con el equipo antes de escribir código.": "Interactive screens validated with the team before any code is written.", "Handoff": "Handoff", "Especificaciones, estados y tokens entregados al dev. Sin ambigüedad.": "Specs, states, and tokens delivered to the developer. Zero ambiguity.", "Seguimiento": "Oversight", "Disponible mientras se construye. El producto final no se desvía del diseño.": "Available throughout the build. The final product stays true to the design.", "Quién lo hace": "About me", "Martín Katz.": "Martín Katz.", "UX Product Designer · Mar del Plata, AR": "UX Product Designer · Mar del Plata, Argentina", "Productos de escala real": "Large-scale product experience", "+4 años en Santander y NTT Data. Clientes como YPF, PAE y Toyota.": "4+ years at Santander and NTT Data. Clients include YPF, PAE, and Toyota.", "Visión de negocio": "Business-driven mindset", "Co-founder de Zen Flow WMS — SaaS de gestión logística. Diseño con foco en resultado de negocio.": "Co-founder of Zen Flow WMS — a logistics management SaaS. Design focused on real business outcomes.", "Experiencia con clientes USA": "Experience with US clients", "Trabajé con clientes americanos en BeeReal. Entiendo el mercado.": "Worked with American clients at BeeReal. I know the market.", "Formación sólida": "Strong academic background", "Diseñador Industrial (UNMDP) + Postgrado UX/UI (FADU-UBA). 7 años docente universitario.": "Industrial Designer (UNMDP) + Graduate degree in UX/UI (FADU-UBA). 7 years as a university professor.", "La inversión": "Investment", "Dos formas": "Two ways", "de arrancar.": "to get started.", "Elegís el modelo que mejor se adapta a cómo quieren trabajar.": "Pick the model that fits how you want to work.", "Modelo A": "Model A", "Proyecto cerrado": "Fixed-scope", "por etapas": "by phase", "Precio y entregables definidos antes de arrancar. Cada etapa tiene un alcance claro y una fecha de cierre.": "Price and deliverables set before we start. Each phase has a clear scope and a close date.", "A favor": "Pros", "El precio total es conocido desde el inicio": "Total cost is known from day one", "Entregables y tiempos definidos por etapa": "Deliverables and timelines defined per phase", "Sin sorpresas en el costo final": "No surprises in the final invoice", "A tener en cuenta": "Keep in mind", "El negocio, el diseño y el desarrollo tienen que avanzar al mismo ritmo": "Business, design, and development need to move at the same pace", "Las decisiones deben estar tomadas antes de arrancar cada etapa": "Decisions need to be made before each phase kicks off", "Necesita una fecha límite clara — sin ella el proyecto puede estirarse indefinidamente": "Requires a hard deadline — without one, the project can drag on indefinitely", "Piloto": "Pilot", "Flujo de compra B2C + Dashboard · 5–6 semanas": "B2C shopping flow + Dashboard · 5–6 weeks", "Proyecto completo": "Full project", "B2C + Backoffice MVP + Design System · ~4 meses": "B2C + Back Office MVP + Design System · ~4 months", "El piloto se descuenta del total si se contrata el proyecto completo.": "The pilot fee is applied toward the full project if you move forward.", "Modelo B": "Model B", "Por horas": "Hourly", "mensuales": "retainer", "Pensado para proyectos donde las definiciones se van dando de a poco y el ritmo es más orgánico.": "Built for projects where decisions happen gradually and the pace is more organic.", "Se adapta a procesos donde las definiciones llegan de a poco": "Works well when decisions and direction unfold over time", "Permite tomar decisiones en el momento justo, sin forzar el ritmo": "Lets you make decisions at the right time, without forcing the pace", "Flexible para re-priorizar según cómo evoluciona el negocio": "Flexible to re-prioritize as the business evolves", "Requiere liderazgo claro y priorización constante para no perder foco": "Requires clear leadership and consistent prioritization to stay on track", "Sin un norte definido, el tiempo puede usarse sin entregar valor real": "Without a clear direction, time can be spent without delivering real value", "Necesita coordinación activa del equipo para funcionar bien": "Needs active team coordination to work well", "Tarifa hora": "Hourly rate", "Horas adicionales a la misma tarifa": "Additional hours at the same rate", "Mínimo mensual": "Monthly minimum", "Facturación mensual · renovable": "Monthly billing · renewable", "Alcance orientativo al inicio de cada mes. Flexible para re-priorizar semana a semana.": "Rough scope defined at the start of each month. Flexible to re-prioritize week to week.", "Shopify es la vara. No bajamos de ahí.": "Shopify sets the bar. We don't go below it."};
+
+let currentLang = 'es';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  
+  if (lang === 'en') {
+    translatePage();
+  } else {
+    restorePage();
+  }
+}
+
+// Store all original texts on first run
+let originals = new Map();
+let translated = false;
+
+function getAllTextNodes(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  const nodes = [];
+  let node;
+  while (node = walker.nextNode()) {
+    if (node.textContent.trim().length > 2 && node.parentElement.tagName !== 'SCRIPT' && node.parentElement.tagName !== 'STYLE') {
+      nodes.push(node);
+    }
+  }
+  return nodes;
+}
+
+function translatePage() {
+  const nodes = getAllTextNodes(document.body);
+  nodes.forEach(node => {
+    const orig = node.textContent;
+    if (!originals.has(node)) originals.set(node, orig);
+    const trimmed = orig.trim();
+    if (T[trimmed]) {
+      node.textContent = node.textContent.replace(trimmed, T[trimmed]);
+    }
+  });
+  // Also handle innerHTML for &amp; encoded strings
+  document.querySelectorAll('[data-es]').forEach(el => {
+    if (!el.dataset.orig) el.dataset.orig = el.innerHTML;
+    if (el.dataset.en) el.innerHTML = el.dataset.en;
+  });
+}
+
+function restorePage() {
+  originals.forEach((orig, node) => {
+    node.textContent = orig;
+  });
+  originals.clear();
+  document.querySelectorAll('[data-es]').forEach(el => {
+    if (el.dataset.orig) el.innerHTML = el.dataset.orig;
+  });
+}
 </script>
 
 </body>
